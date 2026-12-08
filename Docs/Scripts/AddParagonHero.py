@@ -10,12 +10,25 @@
 #      to IK_<Hero>, chains auto-mapped by name.
 #
 # Edit the settings below, then in the editor's console:  py "<this file>"
+# Or give them on the command line, KEY=VALUE each (MESHES comma-separated), as the Other5 guide "Add a character from
+# Fab" does to bring a character into the creator's own plugin:
+#   py "<this file>" HERO=Shinbi MESHES=/Game/ParagonShinbi/Characters/Heroes/Shinbi/Meshes/Shinbi DEST_ROOT=/MyFirstCreation/Characters/Shinbi
+# IMPORT_ROOT defaults to the first mesh's top two folders (/Game/ParagonShinbi), DEST_ROOT to /Other5Characters/<HERO>.
+import sys
 import unreal
 
 HERO = "Gideon"
 IMPORT_ROOT = "/Game/ParagonGideon"                                       # where the Fab panel put the pack
 MESHES = ["/Game/ParagonGideon/Characters/Heroes/Gideon/Meshes/Gideon"]   # the looks to bring across
 DEST_ROOT = "/Other5Characters/" + HERO
+
+ARGS = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
+if ARGS:
+	HERO = ARGS.get("HERO", HERO)
+	if "MESHES" in ARGS:
+		MESHES = [m.split(".")[0] for m in ARGS["MESHES"].split(",") if m]
+	IMPORT_ROOT = ARGS.get("IMPORT_ROOT", "/".join(MESHES[0].split("/")[:3]))
+	DEST_ROOT = ARGS.get("DEST_ROOT", "/Other5Characters/" + HERO).rstrip("/")
 RIGS = DEST_ROOT + "/Rigs"
 SOURCE_RIG = "/Other5Characters/Countess/Rigs/IK_LyraMannequin"
 
@@ -36,7 +49,8 @@ def closure(pkg, seen):
 		closure(str(d), seen)
 
 def moved(pkg):
-	return DEST_ROOT + pkg[len(IMPORT_ROOT):]
+	# Run again after the move (its meshes already there): they stay where they are.
+	return pkg if pkg.startswith(DEST_ROOT + "/") else DEST_ROOT + pkg[len(IMPORT_ROOT):]
 
 # ---- 1. Move
 todo = set()
