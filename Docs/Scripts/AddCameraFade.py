@@ -4,9 +4,14 @@
 # this only for a project that brought them in before that, or after adding a mesh here. Brought-in materials are copied
 # back to the Other5 library too, so Bring in and Clean up still see them as the library's. Rerunnable:
 #   UnrealEditor-Cmd Other5.uproject -run=pythonscript -script="<this file>"
+# Or for other meshes, KEY=VALUE each (MESHES comma-separated), as the Other5 guide "Add a character from Fab" does for a
+# character in the creator's own plugin (only Other5Characters' materials are copied to the library):
+#   py "<this file>" MESHES=/MyFirstCreation/Characters/Shinbi/Characters/Heroes/Shinbi/Meshes/Shinbi PLUGIN=MyFirstCreation
+# FOLDER=/MyFirstCreation/Characters/Shinbi instead of MESHES takes every skeletal mesh under that folder.
 import filecmp
 import os
 import shutil
+import sys
 import unreal
 import Other5StandIns
 
@@ -16,7 +21,17 @@ MESHES = [
     "/Other5Characters/Countess/Characters/Heroes/Countess/Meshes/SM_Countess",
     "/Other5Characters/Gideon/Characters/Heroes/Gideon/Meshes/Gideon",
 ]
-PREFIX = "/Other5Characters/"
+PLUGIN = "Other5Characters"
+
+ARGS = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
+if "MESHES" in ARGS:
+    MESHES = [m.split(".")[0] for m in ARGS["MESHES"].split(",") if m]
+if "FOLDER" in ARGS:   # every skeletal mesh under it, e.g. a character just brought into a plugin
+    MESHES = [str(a.package_name) for a in unreal.AssetRegistryHelpers.get_asset_registry().get_assets(unreal.ARFilter(
+        package_paths=[ARGS["FOLDER"].rstrip("/")], recursive_paths=True,
+        class_paths=[unreal.TopLevelAssetPath("/Script/Engine", "SkeletalMesh")]))]
+PLUGIN = ARGS.get("PLUGIN", PLUGIN)
+PREFIX = ARGS.get("PREFIX", "/" + PLUGIN + "/")
 
 
 def log(s):
@@ -33,8 +48,8 @@ def library():
     return os.path.join(os.path.dirname(project.rstrip("/\\")), "Other5Library")
 
 
-plugin_content = os.path.join(Other5StandIns.PluginDir("Other5Characters"), "Content")
-lib_content = os.path.join(library(), "Other5Characters", "Content")
+plugin_content = os.path.join(Other5StandIns.PluginDir(PLUGIN), "Content")
+lib_content = os.path.join(library(), PLUGIN, "Content")   # only Other5Characters is in the library
 changed = synced = 0
 done = set()
 for path in MESHES:
