@@ -1206,6 +1206,16 @@
             "Package": "/Other5Characters/Gideon/Characters/Heroes/Gideon/Textures/T_Portal_SpaceMask_M",
             "Class": "Texture2D",
             "Source": "Fab:ParagonGideon"
+        },
+        {
+            "Package": "/Other5Characters/Countess/MannyAnimations/MM_Countess_Primary_Attack_B_Normal",
+            "Class": "AnimSequence",
+            "Source": "Fab:ParagonCountess"
+        },
+        {
+            "Package": "/Other5Characters/Countess/MannyAnimations/MM_Countess_Primary_Attack_Normal",
+            "Class": "AnimSequence",
+            "Source": "Fab:ParagonCountess"
         }
     ],
     "Fixups": [
