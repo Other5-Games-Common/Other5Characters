@@ -1210,12 +1210,22 @@
         {
             "Package": "/Other5Characters/Countess/MannyAnimations/MM_Countess_Primary_Attack_B_Normal",
             "Class": "AnimSequence",
-            "Source": "Fab:ParagonCountess"
+            "Source": "Fab:ParagonCountess",
+            "Retarget": {
+                "Animation": "Primary_Attack_B_Normal",
+                "From": "/Other5Characters/Countess/Rigs/IK_Countess",
+                "To": "/Other5Characters/Countess/Rigs/IK_LyraMannequin"
+            }
         },
         {
             "Package": "/Other5Characters/Countess/MannyAnimations/MM_Countess_Primary_Attack_Normal",
             "Class": "AnimSequence",
-            "Source": "Fab:ParagonCountess"
+            "Source": "Fab:ParagonCountess",
+            "Retarget": {
+                "Animation": "Primary_Attack_Normal",
+                "From": "/Other5Characters/Countess/Rigs/IK_Countess",
+                "To": "/Other5Characters/Countess/Rigs/IK_LyraMannequin"
+            }
         }
     ],
     "Fixups": [
