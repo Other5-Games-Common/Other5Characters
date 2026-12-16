@@ -3,7 +3,7 @@
 # Headless: UnrealEditor-Cmd.exe Other5.uproject -run=pythonscript -script="<this file>"
 import os, struct, tempfile, zlib, unreal
 
-PACKAGE = "/Other5Characters/Countess/Characters/Global/MaterialLayers/Metal/T_Blank_N"
+PACKAGE = "/Other5Countess/Characters/Global/MaterialLayers/Metal/T_Blank_N"
 
 def png(path, size, rgb):
 	row = b"\x00" + bytes(rgb) * size

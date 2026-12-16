@@ -18,8 +18,8 @@ import Other5StandIns
 MESHES = [
     "/Other5Characters/Mannequin/Meshes/SKM_Manny",
     "/Other5Characters/Mannequin/Meshes/SKM_Quinn",
-    "/Other5Characters/Countess/Characters/Heroes/Countess/Meshes/SM_Countess",
-    "/Other5Characters/Gideon/Characters/Heroes/Gideon/Meshes/Gideon",
+    "/Other5Countess/Characters/Heroes/Countess/Meshes/SM_Countess",
+    "/Other5Gideon/Characters/Heroes/Gideon/Meshes/Gideon",
 ]
 PLUGIN = "Other5Characters"
 

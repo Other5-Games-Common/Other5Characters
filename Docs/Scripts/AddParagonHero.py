@@ -30,7 +30,7 @@ if ARGS:
 	IMPORT_ROOT = ARGS.get("IMPORT_ROOT", "/".join(MESHES[0].split("/")[:3]))
 	DEST_ROOT = ARGS.get("DEST_ROOT", "/Other5Characters/" + HERO).rstrip("/")
 RIGS = DEST_ROOT + "/Rigs"
-SOURCE_RIG = "/Other5Characters/Countess/Rigs/IK_LyraMannequin"
+SOURCE_RIG = "/Other5Characters/Rigs/IK_LyraMannequin"
 
 R = unreal.AssetRegistryHelpers.get_asset_registry()
 Lib = unreal.EditorAssetLibrary

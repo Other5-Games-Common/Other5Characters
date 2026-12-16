@@ -55,7 +55,7 @@ then type `py "<path>/AddParagonHero.py"` in the editor's console (Cmd box at th
    Countess (spine, neck, head, arms, legs, fingers).
 
    ![IK_Gideon](Images/AddingACharacter/04-IKRig.jpg)
-3. **IK Retargeter** (`Rigs/RTG_Mannequin_Gideon`): source `IK_LyraMannequin` (in `Other5Characters/Countess/Rigs`),
+3. **IK Retargeter** (`Rigs/RTG_Mannequin_Gideon`): source `IK_LyraMannequin` (in `Other5Characters/Rigs`),
    target `IK_Gideon`. Chains map by name. The output log should say the retargeter is ready to transfer animation
    from SKM_Manny to Gideon. Both are in A-pose, so the default retarget pose works.
 

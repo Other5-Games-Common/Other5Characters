@@ -8,8 +8,8 @@ import unreal
 SKIN = {
 	"name": "Gideon",
 	"mesh": None,                                                                  # same skeleton as the mannequin? its mesh
-	"retargeted_mesh": "/Other5Characters/Gideon/Characters/Heroes/Gideon/Meshes/Gideon",  # other skeleton: shown instead
-	"retargeter": "/Other5Characters/Gideon/Rigs/RTG_Mannequin_Gideon",
+	"retargeted_mesh": "/Other5Gideon/Characters/Heroes/Gideon/Meshes/Gideon",  # other skeleton: shown instead
+	"retargeter": "/Other5Gideon/Rigs/RTG_Mannequin_Gideon",
 	"hidden_material_slots": [],                                                   # props built into the mesh, e.g. swords
 	"toughness": 2.5, "speed": 0.0, "accuracy": 2.5,                               # fighter stats it starts with, percent
 }
