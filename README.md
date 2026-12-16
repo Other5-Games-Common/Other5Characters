@@ -1,7 +1,7 @@
 # Other5Characters
 
 Playable character art for Other5 Creations, content only: Manny and Quinn (meshes, skeleton, animations, rigs), the
-Countess, and the animation compression settings every creation animation uses (`Other5AnimBoneCompressionSettings`,
+IK Rig every hero is retargeted from (`Rigs/IK_LyraMannequin`), and the animation compression settings every creation animation uses (`Other5AnimBoneCompressionSettings`,
 `Other5AnimCurveCompressionSettings`). Other5Combat and Other5Creatures need it.
 
 ## What's real here, and what's a stand-in
@@ -12,14 +12,17 @@ Countess, and the animation compression settings every creation animation uses (
 - **Stand-ins** for what comes from Lyra and Paragon (Epic's licence doesn't let anyone share those source files):
   - the rest of the Lyra animations, each a copy of the nearest template animation, so characters still move;
   - Lyra's animation Blueprints, copies of the template's `ABP_Unarmed`;
-  - the Countess, a magenta-checked mannequin.
 
   `StandIns.json` lists each one and where the real asset comes from.
 
 To get the real look, use **Tools > Other5 Setup** in the Other5 Creator. It walks you through getting Lyra Starter
-Game and Paragon: Countess from Fab with your own Epic account (both free), then puts the real assets in place of the
+Game from Fab with your own Epic account (free), then puts the real assets in place of the
 stand-ins. Your Creation's paks then ship them, cooked, under your own licence. The real files live in your **Other5
 library** (by default a folder `Other5Library` next to your project folder), never in this repository.
+
+
+Heroes are plugins of their own that depend on this one: Other5Countess and Other5Gideon (Paragon heroes, stand-ins until
+Other5 Setup brings in the real art). Add more the same way; see `Docs/AddingACharacter.md`.
 
 ## Using it
 - Manny and Quinn: `Mannequin/Meshes/SKM_Manny`, `SKM_Quinn`, skeleton `Mannequin/Meshes/SK_Mannequin`.
